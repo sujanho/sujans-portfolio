@@ -9,7 +9,6 @@
 <link rel="stylesheet" href="styles.css">
 
 <style>
-/* Equal-size hero photographs */
 .hero-collage {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -32,7 +31,6 @@
   object-fit: cover;
 }
 
-/* Editorial selected work */
 .preview-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -92,7 +90,6 @@
   text-transform: uppercase;
 }
 
-/* Small brown availability button */
 .home-availability {
   background: #79543d;
   color: var(--paper);
@@ -119,15 +116,32 @@
   color: #79543d;
 }
 
-/* Center Stories & Journal heading */
-#blog .section-head {
-  text-align: center;
-  display: block;
+/* Stories & Journal heading alignment */
+#blog {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
 }
 
-#blog .section-head h2,
-#blog .section-head p {
-  text-align: center;
+#blog > .section-head {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+#blog > .section-head h2,
+#blog > .section-head p {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
 
 @media(max-width:760px) {
@@ -167,22 +181,6 @@
     padding: 11px 16px;
     font-size: 8px;
   }
-}
-  #blog .section-head {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  width: 100%;
-}
-
-#blog .section-head h2,
-#blog .section-head p {
-  width: 100%;
-  text-align: center !important;
-  margin-left: auto;
-  margin-right: auto;
 }
 </style>
 </head>
@@ -259,10 +257,10 @@
 <a href="#contact">Check Availability ↗</a>
 </section>
 
-<section id="blog">
-<div class="section-head">
-<h2>Stories & Journal</h2>
-<p>Notes from the journey</p>
+<section id="blog" style="display:block; width:100%; text-align:center;">
+<div class="section-head" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; width:100%; margin-left:auto; margin-right:auto;">
+<h2 style="display:block; width:100%; text-align:center; margin-left:auto; margin-right:auto;">Stories & Journal</h2>
+<p style="display:block; width:100%; text-align:center; margin-left:auto; margin-right:auto;">Notes from the journey</p>
 </div>
 <div class="blog-grid" id="blog-posts">
 <p>Loading stories...</p>
