@@ -1,0 +1,54 @@
+
+media:
+  - name: images
+    label: Website Photos
+    input: images
+    output: /images
+    categories:
+      - image
+    rename: safe
+
+content:
+  - name: blog
+    label: Blog Posts
+    type: collection
+    path: content/posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    create:
+      label: Write a New Blog Post
+    view:
+      fields:
+        - title
+        - date
+        - category
+    fields:
+      - name: title
+        label: Article Title
+        type: string
+        required: true
+
+      - name: date
+        label: Publication Date
+        type: date
+
+      - name: category
+        label: Category
+        type: string
+
+      - name: cover
+        label: Cover Photo
+        type: image
+        options:
+          media: images
+
+      - name: excerpt
+        label: Short Description
+        type: text
+
+      - name: body
+        label: Article Content
+        type: rich-text
+
+settings:
+  content:
+    merge: true
