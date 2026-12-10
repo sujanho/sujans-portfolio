@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sujan's Portfolio — travel and wedding photography from Nepal.">
+<title>Sujan's Portfolio — Photography & Stories</title>
+<style>
+:root{--paper:#f5f4f0;--ink:#191916;--muted:#77756e;--line:#d9d7cf;--accent:#927b60}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1440px,calc(100% - 9vw));margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.16em;font-weight:650;text-transform:uppercase}.brand small{display:block;font-size:9px;letter-spacing:.24em;color:var(--muted);font-weight:400;margin-top:5px}.avatar{width:38px;height:38px;flex:0 0 38px;border:1px solid #b9b4a8;border-radius:50%;display:grid;place-items:center;background:#e9e6de;color:#77756e;font:16px Georgia,serif;letter-spacing:0}nav{display:flex;gap:30px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#55544f}nav a:hover,.link:hover{color:var(--accent)}
+.hero{padding:100px 0 66px;display:grid;grid-template-columns:1fr .7fr;gap:8%;align-items:end}.eyebrow{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 0 24px}.hero h1{font:400 clamp(58px,9vw,118px)/.88 Georgia,serif;letter-spacing:-.065em;margin:0}.hero h1 em{font-weight:400;color:var(--accent)}.intro{font:19px/1.6 Georgia,serif;color:#626057;max-width:390px;margin:0}.link{display:inline-block;margin-top:24px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.hero-photo{height:min(62vw,650px);min-height:390px;overflow:hidden;background:#d6d2c9}.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}
+.section-head{display:flex;justify-content:space-between;align-items:end;padding:90px 0 24px;border-bottom:1px solid var(--line)}.section-head h2{font:400 clamp(38px,5vw,64px)/1 Georgia,serif;letter-spacing:-.045em;margin:0}.section-head p{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0}
+.filters{display:flex;gap:10px;padding:26px 0 12px}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:11px 17px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}.filter.active,.filter:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.gallery{display:grid;grid-template-columns:1.08fr .92fr;gap:50px 24px;padding:24px 0 20px}.item:nth-child(even){margin-top:105px}.photo{overflow:hidden;background:#ddd9d0}.photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.item:hover .photo img{transform:scale(1.035)}.item:nth-child(3n+1) .photo{height:clamp(330px,48vw,610px)}.item:nth-child(3n+2) .photo{height:clamp(280px,38vw,470px)}.item:nth-child(3n) .photo{height:clamp(300px,43vw,540px)}.meta{display:flex;justify-content:space-between;gap:12px;padding-top:14px}.name{font:400 24px Georgia,serif}.category{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:7px}
+.statement{text-align:center;padding:125px 0 115px}.statement p{font:400 clamp(30px,5vw,62px)/1.12 Georgia,serif;letter-spacing:-.04em;max-width:900px;margin:auto}.statement em{color:var(--accent);font-weight:400}
+.about{display:grid;grid-template-columns:.8fr 1fr;gap:10%;padding:75px 0 105px;border-top:1px solid var(--line)}.about h2{font:400 clamp(45px,6vw,76px)/.96 Georgia,serif;letter-spacing:-.05em;margin:0}.about-copy{font:18px/1.7 Georgia,serif;color:#626057;max-width:510px}.about-copy p{margin:0 0 16px}
+footer{background:#1c1c19;color:#f3f1eb;padding:88px 0 36px}.contact{display:flex;justify-content:space-between;align-items:end;gap:30px;padding-bottom:72px}.contact h2{font:400 clamp(52px,8vw,100px)/.9 Georgia,serif;letter-spacing:-.06em;margin:0}.contact .eyebrow{color:#aaa79d}.contact .link{border-color:#f3f1eb}.details{font-size:10px;line-height:2.1;color:#b8b6ad;text-align:right}.bottom{border-top:1px solid #484741;padding-top:20px;display:flex;justify-content:space-between;gap:15px;color:#aaa89f;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:700px){.wrap{width:calc(100% - 38px)}header{height:72px}nav{gap:13px;font-size:8px}.brand{font-size:11px}.hero{grid-template-columns:1fr;gap:26px;padding:75px 0 40px}.hero h1{font-size:clamp(60px,15vw,90px)}.intro{font-size:17px}.hero-photo{height:112vw;min-height:350px}.section-head{padding-top:68px}.gallery{grid-template-columns:1fr;gap:34px}.item:nth-child(even){margin:0 0 0 auto;width:88%}.item:nth-child(odd){width:94%}.item:nth-child(n) .photo{height:112vw;max-height:520px}.statement{padding:90px 0}.about{grid-template-columns:1fr;gap:24px;padding:62px 0 75px}.contact{display:block;padding-bottom:55px}.details{text-align:left;margin-top:34px}.bottom{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="#"><span class="avatar" aria-label="Profile photo placeholder">S</span><span>Sujan's Portfolio<small>PHOTOGRAPHY · VISUAL STORIES</small></span></a>
+<nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<section class="hero">
+<div><p class="eyebrow">Photographer · Nepal</p><h1>Stories<br>in <em>frames.</em></h1></div>
+<div><p class="intro">Honest moments, beautiful places, and the stories that stay with us. A collection of travel and wedding photography.</p><a class="link" href="#work">Explore selected work ↗</a></div>
+</section>
+<div class="hero-photo"><img src="images/himalayan-mountains.jpg" alt="Snow-covered Himalayan mountain range"></div>
+<section id="work">
+<div class="section-head"><h2>Selected work</h2><p>Travel & Wedding / Nepal</p></div>
+<div class="filters" aria-label="Filter portfolio">
+<button class="filter active" data-filter="all">All work</button><button class="filter" data-filter="travel">Travel</button><button class="filter" data-filter="wedding">Wedding</button>
+</div>
+<div class="gallery">
+<article class="item" data-category="wedding"><div class="photo"><img src="images/wedding-details.webp" alt="Wedding couple portrait with editorial collage details"></div><div class="meta"><span class="name">A day to remember</span><span class="category">Wedding</span></div></article>
+<article class="item" data-category="wedding"><div class="photo"><img src="images/wedding-celebration.jpg" alt="Bride celebrating with family and guests"></div><div class="meta"><span class="name">The celebration</span><span class="category">Wedding</span></div></article>
+<article class="item" data-category="wedding"><div class="photo"><img src="images/bride-portrait.jpg" alt="Bride in traditional red and green wedding attire"></div><div class="meta"><span class="name">In her own light</span><span class="category">Wedding portrait</span></div></article>
+<article class="item" data-category="travel"><div class="photo"><img src="images/himalayan-mountains.jpg" alt="Himalayan peaks under a clear sky"></div><div class="meta"><span class="name">The high Himalaya</span><span class="category">Travel</span></div></article>
+<article class="item" data-category="travel"><div class="photo"><img src="images/snowy-village.jpg" alt="A lone traveller in a snow-covered mountain village"></div><div class="meta"><span class="name">Where the trail rests</span><span class="category">Travel story</span></div></article>
+<article class="item" data-category="travel"><div class="photo"><img src="images/mountain-home.jpg" alt="Traditional mountain home and warm hearth"></div><div class="meta"><span class="name">Warmth in the mountains</span><span class="category">Culture / Travel</span></div></article>
+</div>
+</section>
+<section class="statement"><p>“Every photograph holds a moment. Every moment carries a <em>story.</em>”</p></section>
+<section class="about" id="about"><h2>Behind<br>the lens.</h2><div class="about-copy"><p>I’m Sujan, a photographer based in Nepal.</p><p>I document celebrations, journeys, landscapes, and the everyday details that make a place or a person unforgettable.</p><p>This portfolio is a growing collection of the stories I’ve had the privilege to witness.</p></div></section>
+</main>
+<footer id="contact"><div class="contact"><div><p class="eyebrow">Have a story to tell?</p><h2>Let's create<br>something<br>meaningful.</h2><a class="link" href="https://www.instagram.com/sujann_t/" target="_blank" rel="noopener">Get in touch ↗</a></div><div class="details">Based in Nepal<br>Available for travel & wedding projects<br><br>Instagram · <a href="https://www.instagram.com/sujann_t/" target="_blank" rel="noopener">@sujann_t ↗</a><br>Phone · <a href="tel:+9779818303940">+977 9818303940</a></div></div><div class="bottom"><span>© 2026 SUJAN'S PORTFOLIO</span><span>Travel · Wedding · Stories</span><span>Made with intention</span></div></footer>
+</div>
+<script>
+const buttons=[...document.querySelectorAll('.filter')],items=[...document.querySelectorAll('.item')];
+buttons.forEach(button=>button.addEventListener('click',()=>{buttons.forEach(b=>b.classList.remove('active'));button.classList.add('active');const f=button.dataset.filter;items.forEach(item=>item.hidden=!(f==='all'||item.dataset.category===f));}));
+</script>
+</body></html>
