@@ -105,11 +105,11 @@ function parsePost(raw){
 async function loadBlog(){
  const container=document.getElementById('blog-posts');
  try{
-  const response=await fetch('https://api.github.com/repos/sujanho/sujans-portfolio/contents/content/posts?ref=blog-section');
+  const response=await fetch('https://api.github.com/repos/sujanho/sujans-portfolio/contents/content/posts?ref=main');
   if(!response.ok)throw new Error('Could not load posts');
   const files=await response.json();
   const posts=await Promise.all(files.filter(file=>file.name.endsWith('.md')).map(async file=>{
-   const result=await fetch('https://raw.githubusercontent.com/sujanho/sujans-portfolio/blog-section/'+file.path);
+   const result=await fetch('https://raw.githubusercontent.com/sujanho/sujans-portfolio/main/'+file.path);
    if(!result.ok)return null;
    return parsePost(await result.text());
   }));
