@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,14 +18,30 @@ header{height:82px;display:flex;align-items:center;justify-content:space-between
 .statement{text-align:center;padding:125px 0 115px}.statement p{font:400 clamp(30px,5vw,62px)/1.12 Georgia,serif;letter-spacing:-.04em;max-width:900px;margin:auto}.statement em{color:var(--accent);font-weight:400}
 .about{display:grid;grid-template-columns:.8fr 1fr;gap:10%;padding:75px 0 105px;border-top:1px solid var(--line)}.about h2{font:400 clamp(45px,6vw,76px)/.96 Georgia,serif;letter-spacing:-.05em;margin:0}.about-copy{font:18px/1.7 Georgia,serif;color:#626057;max-width:510px}.about-copy p{margin:0 0 16px}
 footer{background:#1c1c19;color:#f3f1eb;padding:88px 0 36px}.contact{display:flex;justify-content:space-between;align-items:end;gap:30px;padding-bottom:72px}.contact h2{font:400 clamp(52px,8vw,100px)/.9 Georgia,serif;letter-spacing:-.06em;margin:0}.contact .eyebrow{color:#aaa79d}.contact .link{border-color:#f3f1eb}.details{font-size:10px;line-height:2.1;color:#b8b6ad;text-align:right}.bottom{border-top:1px solid #484741;padding-top:20px;display:flex;justify-content:space-between;gap:15px;color:#aaa89f;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
-@media(max-width:700px){.wrap{width:calc(100% - 38px)}header{height:72px}nav{gap:13px;font-size:8px}.brand{font-size:11px}.hero{grid-template-columns:1fr;gap:26px;padding:75px 0 40px}.hero h1{font-size:clamp(60px,15vw,90px)}.intro{font-size:17px}.hero-photo{height:112vw;min-height:350px}.section-head{padding-top:68px}.gallery{grid-template-columns:1fr;gap:34px}.item:nth-child(even){margin:0 0 0 auto;width:88%}.item:nth-child(odd){width:94%}.item:nth-child(n) .photo{height:112vw;max-height:520px}.statement{padding:90px 0}.about{grid-template-columns:1fr;gap:24px;padding:62px 0 75px}.contact{display:block;padding-bottom:55px}.details{text-align:left;margin-top:34px}.bottom{flex-wrap:wrap}}
+
+/* Blog section */
+.blog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 24px;padding:30px 0 20px}
+.blog-card{min-width:0}
+.blog-card summary{list-style:none;cursor:pointer}
+.blog-card summary::-webkit-details-marker{display:none}
+.blog-cover{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#ddd9d0}
+.blog-info{padding:17px 0 0}
+.blog-meta{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.blog-title{font:400 clamp(24px,3vw,34px)/1.12 Georgia,serif;margin:0 0 12px}
+.blog-excerpt{font:15px/1.6 Georgia,serif;color:#626057;margin:0}
+.blog-read{display:inline-block;margin-top:17px;padding-bottom:6px;border-bottom:1px solid var(--ink);font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.blog-body{border-top:1px solid var(--line);margin-top:22px;padding:22px 0;font:16px/1.8 Georgia,serif;color:#55544f}
+.blog-body h3{font:400 26px/1.2 Georgia,serif;color:var(--ink)}
+.blog-body p{margin:0 0 18px}
+.blog-card[open] .blog-read{color:var(--accent)}
+@media(max-width:700px){.wrap{width:calc(100% - 38px)}header{height:72px}nav{gap:13px;font-size:8px}.brand{font-size:11px}.hero{grid-template-columns:1fr;gap:26px;padding:75px 0 40px}.hero h1{font-size:clamp(60px,15vw,90px)}.intro{font-size:17px}.hero-photo{height:112vw;min-height:350px}.section-head{padding-top:68px}.gallery{grid-template-columns:1fr;gap:34px}.item:nth-child(even){margin:0 0 0 auto;width:88%}.item:nth-child(odd){width:94%}.item:nth-child(n) .photo{height:112vw;max-height:520px}.statement{padding:90px 0}.about{grid-template-columns:1fr;gap:24px;padding:62px 0 75px}.contact{display:block;padding-bottom:55px}.details{text-align:left;margin-top:34px}.bottom{flex-wrap:wrap}.blog-grid{grid-template-columns:1fr;gap:38px}.blog-title{font-size:28px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <a class="brand" href="#"><span class="avatar" aria-label="Profile photo placeholder">S</span><span>Sujan's Portfolio<small>PHOTOGRAPHY · VISUAL STORIES</small></span></a>
-<nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav><a href="#work">Work</a><a href="#blog">Blog</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -46,6 +63,12 @@ footer{background:#1c1c19;color:#f3f1eb;padding:88px 0 36px}.contact{display:fle
 <article class="item" data-category="travel"><div class="photo"><img src="images/mountain-home.jpg" alt="Traditional mountain home and warm hearth"></div><div class="meta"><span class="name">Warmth in the mountains</span><span class="category">Culture / Travel</span></div></article>
 </div>
 </section>
+
+<section id="blog">
+<div class="section-head"><h2>Stories & Journal</h2><p>Notes from the journey</p></div>
+<div class="blog-grid" id="blog-posts"><p>Loading stories...</p></div>
+</section>
+
 <section class="statement"><p>“Every photograph holds a moment. Every moment carries a <em>story.</em>”</p></section>
 <section class="about" id="about"><h2>Behind<br>the lens.</h2><div class="about-copy"><p>I’m Sujan, a photographer based in Nepal.</p><p>I document celebrations, journeys, landscapes, and the everyday details that make a place or a person unforgettable.</p><p>This portfolio is a growing collection of the stories I’ve had the privilege to witness.</p></div></section>
 </main>
@@ -54,5 +77,65 @@ footer{background:#1c1c19;color:#f3f1eb;padding:88px 0 36px}.contact{display:fle
 <script>
 const buttons=[...document.querySelectorAll('.filter')],items=[...document.querySelectorAll('.item')];
 buttons.forEach(button=>button.addEventListener('click',()=>{buttons.forEach(b=>b.classList.remove('active'));button.classList.add('active');const f=button.dataset.filter;items.forEach(item=>item.hidden=!(f==='all'||item.dataset.category===f));}));
+
+function escapeHTML(value){
+ return String(value||'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+function renderMarkdown(text){
+ return text.split(/\n\s*\n/).map(block=>{
+  const clean=block.trim();
+  if(!clean)return '';
+  if(clean.startsWith('# '))return '<h3>'+escapeHTML(clean.slice(2))+'</h3>';
+  const formatted=escapeHTML(clean)
+   .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+   .replace(/\*(.*?)\*/g,'<em>$1</em>');
+  return '<p>'+formatted.replace(/\n/g,' ')+'</p>';
+ }).join('');
+}
+function parsePost(raw){
+ const match=raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
+ if(!match)return null;
+ const fields={};
+ match[1].split('\n').forEach(line=>{
+  const part=line.match(/^([^:]+):\s*(.*)$/);
+  if(part)fields[part[1].trim()]=part[2].trim().replace(/^['"]|['"]$/g,'');
+ });
+ return {...fields,body:match[2]};
+}
+async function loadBlog(){
+ const container=document.getElementById('blog-posts');
+ try{
+  const response=await fetch('https://api.github.com/repos/sujanho/sujans-portfolio/contents/content/posts?ref=main');
+  if(!response.ok)throw new Error('Could not load posts');
+  const files=await response.json();
+  const posts=await Promise.all(files.filter(file=>file.name.endsWith('.md')).map(async file=>{
+   const result=await fetch('https://raw.githubusercontent.com/sujanho/sujans-portfolio/main/'+file.path);
+   if(!result.ok)return null;
+   return parsePost(await result.text());
+  }));
+  const valid=posts.filter(post=>post&&post.title).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  if(!valid.length){container.innerHTML='<p>No stories published yet.</p>';return;}
+  container.innerHTML=valid.map(post=>{
+   const cover=post.cover?post.cover.replace(/^\/+/,''):'';
+   const date=post.date?new Date(post.date+'T00:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}):'';
+   return `<details class="blog-card">
+    <summary>
+     ${cover?`<img class="blog-cover" src="${escapeHTML(cover)}" alt="${escapeHTML(post.title)}">`:''}
+     <div class="blog-info">
+      <div class="blog-meta">${escapeHTML(post.category)}${date?' · '+escapeHTML(date):''}</div>
+      <h3 class="blog-title">${escapeHTML(post.title)}</h3>
+      <p class="blog-excerpt">${escapeHTML(post.excerpt)}</p>
+      <span class="blog-read">Read story ↗</span>
+     </div>
+    </summary>
+    <div class="blog-body">${renderMarkdown(post.body)}</div>
+   </details>`;
+  }).join('');
+ }catch(error){
+  container.innerHTML='<p>Stories could not be loaded right now. Please try again later.</p>';
+ }
+}
+loadBlog();
 </script>
-</body></html>
+</body>
+</html>
