@@ -8,25 +8,37 @@
 <title>Wedding Photography — Sujan's Portfolio</title>
 <link rel="stylesheet" href="styles.css">
 <style>
-.availability-section {
+.availability-box {
+  background: #1c1c19;
+  color: #f5f4f0;
   text-align: center;
-  padding: 0 0 95px;
+  padding: 85px 25px;
+  margin: 20px 0 90px;
 }
-.availability-section a {
-  display: inline-block;
-  padding: 17px 30px;
-  border: 1px solid var(--ink);
+.availability-box p {
+  color: #aaa79d;
   font-size: 9px;
-  letter-spacing: .18em;
+  letter-spacing: .22em;
   text-transform: uppercase;
-  transition: background .3s, color .3s;
+  margin: 0 0 18px;
 }
-.availability-section a:hover {
-  background: var(--ink);
-  color: var(--paper);
+.availability-box h2 {
+  font: 400 clamp(38px, 6vw, 68px)/1 Georgia, serif;
+  margin: 0 0 28px;
 }
-@media(max-width:760px) {
-  .availability-section { padding-bottom: 65px; }
+.availability-button {
+  display: inline-block;
+  border: 1px solid #f5f4f0;
+  color: #f5f4f0;
+  padding: 16px 30px;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  transition: .3s;
+}
+.availability-button:hover {
+  background: #f5f4f0;
+  color: #1c1c19;
 }
 </style>
 </head>
@@ -36,7 +48,7 @@
 
 <header>
 <a class="brand" href="index.html">
-<span class="avatar" aria-label="Profile photo placeholder">S</span>
+<span class="avatar">S</span>
 <span>Sujan's Portfolio<small>PHOTOGRAPHY · VISUAL STORIES</small></span>
 </a>
 <nav>
@@ -56,11 +68,10 @@
 <p>Honest moments, meaningful details, and the feeling of your celebration — documented with care.</p>
 </section>
 
-<!-- Complete wedding photo gallery: old and new photos -->
 <div class="photo-gallery" aria-label="Wedding photographs">
 
 <div class="photo">
-<img src="images/photo-story-2-3.jpg" alt="Wedding photography story">
+<img src="images/photo-story-2-3.jpg" alt="Wedding photography">
 </div>
 
 <div class="photo">
@@ -68,30 +79,28 @@
 </div>
 
 <div class="photo">
-<img src="images/dsc04480-copy-2.jpg" alt="Wedding portrait">
+<img src="images/dsc04480-copy-2.jpg" alt="Wedding photography">
 </div>
 
 <div class="photo">
-<img src="images/DSC_0019%20copy.jpg" alt="Close-up wedding detail of a hand adjusting an earring">
+<img src="images/DSC_0019%20copy.jpg" alt="Wedding detail photograph">
 </div>
 
 <div class="photo">
-<img src="images/wedding-details.webp" alt="Wedding couple portrait and celebration details">
+<img src="images/wedding-details.webp" alt="Wedding details">
 </div>
 
 <div class="photo">
-<img src="images/wedding-celebration.jpg" alt="Traditional wedding celebration">
+<img src="images/wedding-celebration.jpg" alt="Wedding celebration">
 </div>
 
 <div class="photo">
-<img src="images/bride-portrait.jpg" alt="Bride in traditional wedding attire">
+<img src="images/bride-portrait.jpg" alt="Bride portrait">
 </div>
 
 </div>
 
-<!-- Wedding packages -->
 <section id="packages">
-
 <div class="section-head">
 <h2>Wedding services</h2>
 <p>Thoughtfully documented</p>
@@ -146,13 +155,10 @@ Multi-day celebrations
 </div>
 </section>
 
-<!-- One availability button after all packages -->
-<section class="availability-section">
-<a href="index.html#contact">Check Availability ↗</a>
-</section>
-
-<section class="statement">
-<p>“The day passes. The photographs let you <em>return.</em>”</p>
+<section class="availability-box">
+<p>Let's make your day memorable</p>
+<h2>Planning your wedding?</h2>
+<a class="availability-button" href="index.html#contact">Check Availability ↗</a>
 </section>
 
 </main>
@@ -180,6 +186,5 @@ Phone · <a href="tel:+9779818303940">+977 9818303940</a>
 </div>
 </footer>
 
-</div>
 </body>
 </html>
