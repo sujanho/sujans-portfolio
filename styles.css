@@ -1,3 +1,4 @@
+
 :root{--paper:#f5f4f0;--ink:#191916;--muted:#77756e;--line:#d9d7cf;--accent:#927b60;--dark:#1c1c19}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -108,3 +109,22 @@ footer{background:var(--dark);color:#f3f1eb;padding:82px 0 34px}
  .blog-title{font-size:28px}
 }
 @media(max-width:390px){nav{gap:8px;font-size:7px}.brand small{letter-spacing:.12em}.package{grid-template-columns:28px 1fr}}
+
+/* Center Stories & Journal heading and subtitle */
+#blog > .section-head {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100%;
+}
+
+#blog > .section-head h2,
+#blog > .section-head p {
+  width: 100%;
+  max-width: none !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
