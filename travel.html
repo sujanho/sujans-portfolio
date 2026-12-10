@@ -1,19 +1,194 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Travel photography by Sujan — stories and landscapes from Nepal."><title>Travel Photography — Sujan's Portfolio</title><link rel="stylesheet" href="styles.css"></head>
-<body><div class="wrap">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Travel photography by Sujan — stories and landscapes from Nepal.">
+<title>Travel Photography — Sujan's Portfolio</title>
+<link rel="stylesheet" href="styles.css">
+
+<style>
+.travel-gallery {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 34px 16px;
+  padding: 28px 0 90px;
+}
+
+.travel-card {
+  min-width: 0;
+}
+
+.travel-card .photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #ddd9d0;
+}
+
+.travel-card .photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s;
+}
+
+.travel-card:hover .photo img {
+  transform: scale(1.035);
+}
+
+.travel-caption {
+  padding-top: 11px;
+  font: italic 14px/1.4 Georgia, serif;
+  color: #626057;
+}
+
+@media(max-width: 1000px) {
+  .travel-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media(max-width: 600px) {
+  .travel-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 12px;
+    padding-bottom: 55px;
+  }
+  .travel-card .photo {
+    aspect-ratio: 3 / 4;
+  }
+  .travel-caption {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
 <header>
- <a class="brand" href="index.html"><span class="avatar" aria-label="Profile photo placeholder">S</span><span>Sujan's Portfolio<small>PHOTOGRAPHY · VISUAL STORIES</small></span></a>
- <nav><a href="index.html">Home</a><a href="wedding.html">Wedding</a><a href="travel.html">Travel</a><a href="index.html#blog">Stories</a><a href="index.html#about">About</a></nav>
-</header><main class="wrap">
-<section class="page-intro"><p class="eyebrow">Travel photography · Nepal</p><h1>Beyond the<br><em>familiar.</em></h1><p>Landscapes, quiet encounters, and the small details that make every journey worth remembering.</p></section>
-<div class="photo-gallery" aria-label="Travel photographs">
-<div class="photo"><img src="images/dsc-1104-copy.jpg" alt="Misty forest landscape"></div>
-<div class="photo"><img src="images/dsc-1092-copy.jpg" alt="A house resting in the fog"></div>
-<div class="photo"><img src="images/dsc-0213-copy.jpg" alt="Travel photograph from Nepal"></div>
-<div class="photo"><img src="images/dsc-0192-copy.jpg" alt="Travel photograph from Nepal"></div>
-<div class="photo"><img src="images/dsc-7382.jpg" alt="Everyday details from Nepal"></div>
-<div class="photo"><img src="images/dsc-7377-edit.jpg" alt="Portrait from a journey"></div>
-<div class="photo"><img src="images/dsc-6708-edit-copy.jpg" alt="An elderly woman outside a house"></div>
+<a class="brand" href="index.html">
+<span class="avatar">S</span>
+<span>Sujan's Portfolio<small>PHOTOGRAPHY · VISUAL STORIES</small></span>
+</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="wedding.html">Wedding</a>
+<a href="travel.html">Travel</a>
+<a href="index.html#blog">Stories</a>
+<a href="index.html#about">About</a>
+</nav>
+</header>
+
+<main class="wrap">
+
+<section class="page-intro">
+<p class="eyebrow">Travel photography · Nepal</p>
+<h1>Beyond the<br><em>familiar.</em></h1>
+<p>Landscapes, quiet encounters, and the small details that make every journey worth remembering.</p>
+</section>
+
+<div class="travel-gallery" aria-label="Travel photographs">
+
+<div class="travel-card">
+<div class="photo">
+<img src="images/dsc-1104-copy.jpg" alt="Misty forest landscape">
 </div>
-</main><footer id="contact"><div class="wrap"><div class="contact"><div><p class="eyebrow">Have a story to tell?</p><h2>Let's create<br>something<br>meaningful.</h2><a class="text-link" href="https://www.instagram.com/sujann_t/" target="_blank" rel="noopener">Get in touch ↗</a></div><div class="details">Based in Nepal<br>Available for travel & wedding projects<br><br>Instagram · <a href="https://www.instagram.com/sujann_t/" target="_blank" rel="noopener">@sujann_t ↗</a><br>Phone · <a href="tel:+9779818303940">+977 9818303940</a></div></div><div class="bottom"><span>© 2026 SUJAN'S PORTFOLIO</span><span>Travel · Wedding · Stories</span><span>Made with intention</span></div></div></footer></body></html>
+<div class="travel-caption">Where the mountains breathe.</div>
+</div>
+
+<div class="travel-card">
+<div class="photo">
+<img src="images/dsc-1092-copy.jpg" alt="A house resting in the fog">
+</div>
+<div class="travel-caption">A quiet home in the clouds.</div>
+</div>
+
+<div class="travel-card">
+<div class="photo">
+<img src="images/dsc-0213-copy.jpg" alt="Mountain landscape in Nepal">
+</div>
+<div class="travel-caption">Somewhere along the journey.</div>
+</div>
+
+<div class="travel-card">
+<div class="photo">
+<img src="images/dsc-0192-copy.jpg" alt="Travel landscape from Nepal">
+</div>
+<div class="travel-caption">Chasing the distant horizon.</div>
+</div>
+
+<div class="travel-card">
+<div class="photo">
+<img src="images/dsc-7382.jpg" alt="Everyday details from Nepal">
+</div>
+<div class="travel-caption">The beauty of ordinary days.</div>
+</div>
+
+<div class="travel-card">
+<div class="photo">
+<img src="images/dsc-7377-edit.jpg" alt="Portrait from a journey">
+</div>
+<div class="travel-caption">Faces that make a place.</div>
+</div>
+
+<div class="travel-card">
+<div class="photo">
+<img src="images/dsc-6708-edit-copy.jpg" alt="An elderly woman outside a house">
+</div>
+<div class="travel-caption">Stories written in a lifetime.</div>
+</div>
+
+<div class="travel-card">
+<div class="photo">
+<img src="images/himalayan-mountains.jpg" alt="Himalayan mountain range">
+</div>
+<div class="travel-caption">The Himalayas, endless and still.</div>
+</div>
+
+<div class="travel-card">
+<div class="photo">
+<img src="images/snowy-village.jpg" alt="A village covered in snow">
+</div>
+<div class="travel-caption">Winter settles over the village.</div>
+</div>
+
+<div class="travel-card">
+<div class="photo">
+<img src="images/mountain-home.jpg" alt="A home in the mountains">
+</div>
+<div class="travel-caption">A little home in the mountains.</div>
+</div>
+
+</div>
+</main>
+
+<footer id="contact">
+<div class="wrap">
+<div class="contact">
+<div>
+<p class="eyebrow">Have a story to tell?</p>
+<h2>Let's create<br>something<br>meaningful.</h2>
+<a class="text-link" href="https://www.instagram.com/sujann_t/" target="_blank" rel="noopener">Get in touch ↗</a>
+</div>
+<div class="details">
+Based in Nepal<br>
+Available for travel & wedding projects<br><br>
+Instagram · <a href="https://www.instagram.com/sujann_t/" target="_blank" rel="noopener">@sujann_t ↗</a><br>
+Phone · <a href="tel:+9779818303940">+977 9818303940</a>
+</div>
+</div>
+<div class="bottom">
+<span>© 2026 SUJAN'S PORTFOLIO</span>
+<span>Travel · Wedding · Stories</span>
+<span>Made with intention</span>
+</div>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
