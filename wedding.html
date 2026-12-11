@@ -7,6 +7,7 @@
 <meta name="description" content="Wedding photography by Sujan in Nepal.">
 <title>Wedding Photography — Sujan's Portfolio</title>
 <link rel="stylesheet" href="styles.css">
+
 <style>
 
 /* Uniform wedding gallery */
@@ -35,6 +36,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  cursor: zoom-in;
 }
 
 @media(max-width:760px) {
@@ -42,6 +44,128 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     padding-bottom: 55px;
+  }
+}
+
+/* Deep forest green lightbox */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #14281F;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 85vw;
+  max-height: 82vh;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  touch-action: pan-y;
+  animation: photoFade .25s ease;
+}
+
+@keyframes photoFade {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+.lightbox button {
+  position: absolute;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  color: #F5F4F0;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: 300;
+  padding: 12px;
+  line-height: 1;
+  transition: opacity .2s;
+}
+
+.lightbox button:hover {
+  opacity: .6;
+}
+
+.lightbox-close {
+  top: 18px;
+  right: 22px;
+  font-size: 36px;
+}
+
+.lightbox-prev {
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 42px;
+}
+
+.lightbox-next {
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 42px;
+}
+
+.lightbox-counter {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #F5F4F0;
+  font-size: 11px;
+  letter-spacing: .2em;
+}
+
+@media(max-width:760px) {
+  .lightbox-image {
+    max-width: 94vw;
+    max-height: 76vh;
+  }
+
+  .lightbox-close {
+    top: 12px;
+    right: 12px;
+    font-size: 32px;
+  }
+
+  .lightbox-prev {
+    left: 12px;
+    top: auto;
+    bottom: 12px;
+    transform: none;
+    font-size: 36px;
+  }
+
+  .lightbox-next {
+    right: 12px;
+    top: auto;
+    bottom: 12px;
+    transform: none;
+    font-size: 36px;
+  }
+
+  .lightbox-counter {
+    bottom: 30px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .lightbox-image {
+    animation: none;
   }
 }
 
@@ -83,6 +207,7 @@
   background: #f5f4f0;
   color: #1c1c19;
 }
+
 </style>
 </head>
 
@@ -228,6 +353,188 @@ Phone · <a href="tel:+9779818303940">+977 9818303940</a>
 </div>
 </div>
 </footer>
+
+</div>
+
+<!-- Photo lightbox -->
+
+<div class="lightbox" id="lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Wedding photo viewer"
+     aria-hidden="true">
+
+<button class="lightbox-close"
+        id="lightboxClose"
+        aria-label="Close photo viewer">×</button>
+
+<button class="lightbox-prev"
+        id="lightboxPrev"
+        aria-label="Previous photo">‹</button>
+
+<img class="lightbox-image"
+     id="lightboxImage"
+     alt="">
+
+<button class="lightbox-next"
+        id="lightboxNext"
+        aria-label="Next photo">›</button>
+
+<div class="lightbox-counter"
+     id="lightboxCounter"
+     aria-live="polite"></div>
+
+</div>
+
+<script>
+
+const photos = Array.from(
+  document.querySelectorAll('.photo-gallery .photo img')
+);
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const lightboxCounter = document.getElementById('lightboxCounter');
+const closeButton = document.getElementById('lightboxClose');
+const prevButton = document.getElementById('lightboxPrev');
+const nextButton = document.getElementById('lightboxNext');
+
+let currentPhoto = 0;
+let previousFocus = null;
+let previousOverflow = '';
+let touchStartX = 0;
+let touchStartY = 0;
+
+function showPhoto(index) {
+  currentPhoto = (index + photos.length) % photos.length;
+
+  lightboxImage.src = photos[currentPhoto].currentSrc ||
+                      photos[currentPhoto].src;
+
+  lightboxImage.alt = photos[currentPhoto].alt;
+
+  lightboxCounter.textContent =
+    (currentPhoto + 1) + ' / ' + photos.length;
+}
+
+function openLightbox(index) {
+  previousFocus = document.activeElement;
+  previousOverflow = document.body.style.overflow;
+
+  showPhoto(index);
+
+  lightbox.classList.add('active');
+  lightbox.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+
+  closeButton.focus();
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('active');
+  lightbox.setAttribute('aria-hidden', 'true');
+
+  document.body.style.overflow = previousOverflow;
+
+  if (previousFocus) {
+    previousFocus.focus();
+  }
+}
+
+photos.forEach((photo, index) => {
+  photo.setAttribute('tabindex', '0');
+  photo.setAttribute('role', 'button');
+  photo.setAttribute(
+    'aria-label',
+    'View photo: ' + photo.alt
+  );
+
+  photo.addEventListener('click', () => {
+    openLightbox(index);
+  });
+
+  photo.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openLightbox(index);
+    }
+  });
+});
+
+closeButton.addEventListener('click', closeLightbox);
+
+prevButton.addEventListener('click', () => {
+  showPhoto(currentPhoto - 1);
+});
+
+nextButton.addEventListener('click', () => {
+  showPhoto(currentPhoto + 1);
+});
+
+lightbox.addEventListener('click', (event) => {
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (!lightbox.classList.contains('active')) return;
+
+  if (event.key === 'Escape') {
+    closeLightbox();
+  }
+
+  if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    showPhoto(currentPhoto - 1);
+  }
+
+  if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    showPhoto(currentPhoto + 1);
+  }
+
+  if (event.key === 'Tab') {
+    const controls = [closeButton, prevButton, nextButton];
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+/* Mobile swipe navigation */
+
+lightboxImage.addEventListener('touchstart', (event) => {
+  touchStartX = event.changedTouches[0].screenX;
+  touchStartY = event.changedTouches[0].screenY;
+}, { passive: true });
+
+lightboxImage.addEventListener('touchend', (event) => {
+  const touchEndX = event.changedTouches[0].screenX;
+  const touchEndY = event.changedTouches[0].screenY;
+
+  const differenceX = touchStartX - touchEndX;
+  const differenceY = touchStartY - touchEndY;
+
+  if (Math.abs(differenceX) > 50 &&
+      Math.abs(differenceX) > Math.abs(differenceY)) {
+
+    if (differenceX > 0) {
+      showPhoto(currentPhoto + 1);
+    } else {
+      showPhoto(currentPhoto - 1);
+    }
+  }
+}, { passive: true });
+
+</script>
 
 </body>
 </html>
