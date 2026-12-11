@@ -8,6 +8,45 @@
 <title>Wedding Photography — Sujan's Portfolio</title>
 <link rel="stylesheet" href="styles.css">
 <style>
+
+/* Uniform wedding gallery */
+
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 28px 0 80px;
+  align-items: start;
+}
+
+.photo-gallery .photo:nth-child(n) {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  overflow: hidden;
+}
+
+.photo-gallery .photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media(max-width:760px) {
+  .photo-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-bottom: 55px;
+  }
+}
+
+/* Existing wedding availability design */
+
 .availability-box {
   background: #1c1c19;
   color: #f5f4f0;
@@ -15,6 +54,7 @@
   padding: 85px 25px;
   margin: 20px 0 90px;
 }
+
 .availability-box p {
   color: #aaa79d;
   font-size: 9px;
@@ -22,10 +62,12 @@
   text-transform: uppercase;
   margin: 0 0 18px;
 }
+
 .availability-box h2 {
   font: 400 clamp(38px, 6vw, 68px)/1 Georgia, serif;
   margin: 0 0 28px;
 }
+
 .availability-button {
   display: inline-block;
   border: 1px solid #f5f4f0;
@@ -36,6 +78,7 @@
   text-transform: uppercase;
   transition: .3s;
 }
+
 .availability-button:hover {
   background: #f5f4f0;
   color: #1c1c19;
