@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,26 +8,24 @@
 <link rel="stylesheet" href="styles.css">
 
 <style>
-.hero-collage {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  height: auto;
-  min-height: 0;
-}
 
-.hero-collage figure,
-.hero-collage figure:nth-child(2) {
-  margin: 0;
+/* Single panoramic hero photograph */
+
+.hero-panorama {
+  display: block;
+  width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
 }
 
-.hero-collage img {
+.hero-panorama img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
 }
 
 .preview-grid {
@@ -261,18 +258,16 @@
 }
 
 @media(max-width:760px) {
-  .hero-collage {
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+
+  .hero-panorama {
+    width: 100%;
     height: auto;
-    min-height: 0;
   }
 
-  .hero-collage figure,
-  .hero-collage figure:nth-child(2) {
-    margin: 0;
+  .hero-panorama img {
+    width: 100%;
     height: auto;
-    aspect-ratio: 3 / 4;
+    object-fit: contain;
   }
 
   .preview-grid {
@@ -353,6 +348,7 @@
 #contact .footer-contact-links .separator {
   color: #b8b6ad;
 }
+
 </style>
 </head>
 
@@ -387,14 +383,11 @@
 </div>
 </section>
 
-<div class="hero-collage">
-<figure>
-<img src="images/dsc-1104-copy.jpg" alt="Misty landscape in Nepal">
+<!-- Single panoramic hero photograph -->
+
+<figure class="hero-panorama">
+<img src="images/Untitled_Panorama-2.jpg" alt="Sunrise over the snow-covered Himalayas in Nepal" fetchpriority="high">
 </figure>
-<figure>
-<img src="images/DSC_0019%20copy.jpg" alt="Wedding photography in Nepal">
-</figure>
-</div>
 
 <section id="selected-work">
 <div class="section-head">
