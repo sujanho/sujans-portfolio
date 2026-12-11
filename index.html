@@ -116,32 +116,148 @@
   color: #79543d;
 }
 
-/* Stories & Journal heading alignment */
+/* Stories & Journal — new editorial layout */
+
 #blog {
   display: block !important;
   width: 100% !important;
+  margin: 65px 0 0 !important;
+  padding: 75px 0 80px;
+  background: #79543d;
+  color: #fff5e8;
   text-align: center !important;
 }
 
-#blog > .section-head {
+.journal-inner {
+  width: min(1200px, 88%);
+  margin: 0 auto;
+}
+
+.journal-heading {
+  display: block;
+  width: 100%;
+  margin: 0 auto 35px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255,255,255,.25);
+  text-align: center;
+}
+
+.journal-heading h2 {
+  font: 400 clamp(38px,5vw,64px)/1.1 Georgia,serif;
+  letter-spacing: -.045em;
+  color: #fff5e8;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.journal-heading p {
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #e5cdb9;
+  margin: 16px auto 0;
+  text-align: center;
+}
+
+#blog #blog-posts {
   display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
+  flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: center !important;
-  text-align: center !important;
-  width: 100% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  gap: 45px 28px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
 }
 
-#blog > .section-head h2,
-#blog > .section-head p {
-  display: block !important;
-  width: 100% !important;
-  max-width: none !important;
-  text-align: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+#blog .blog-card {
+  flex: 0 1 350px;
+  width: 100%;
+  max-width: 350px;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+#blog .blog-card:only-child {
+  flex-basis: 540px;
+  max-width: 540px;
+}
+
+#blog .blog-card summary {
+  display: block;
+  cursor: pointer;
+  list-style: none;
+  text-align: center;
+}
+
+#blog .blog-card summary::-webkit-details-marker {
+  display: none;
+}
+
+#blog .blog-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin: 0 auto;
+}
+
+#blog .blog-info {
+  padding: 24px 10px 0;
+  text-align: center;
+}
+
+#blog .blog-meta {
+  color: #e5cdb9;
+  font-size: 9px;
+  letter-spacing: .16em;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+#blog .blog-title {
+  color: #fff5e8;
+  font: 400 clamp(24px,3vw,34px)/1.2 Georgia,serif;
+  margin: 0 auto 14px;
+  text-align: center;
+}
+
+#blog .blog-excerpt {
+  color: #f0dfd0;
+  font: 15px/1.7 Georgia,serif;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#blog .blog-read {
+  display: inline-block;
+  color: #fff5e8;
+  border-bottom: 1px solid #e5cdb9;
+  margin-top: 20px;
+  padding-bottom: 7px;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+#blog .blog-read:hover {
+  color: #e5cdb9;
+}
+
+#blog .blog-body {
+  color: #fff5e8;
+  border-top: 1px solid rgba(255,255,255,.25);
+  text-align: left;
+  font: 17px/1.8 Georgia,serif;
+  margin-top: 25px;
+  padding: 25px 0 0;
+}
+
+#blog .blog-body h3 {
+  color: #fff5e8;
 }
 
 @media(max-width:760px) {
@@ -181,11 +297,35 @@
     padding: 11px 16px;
     font-size: 8px;
   }
+
+  #blog {
+    margin-top: 45px !important;
+    padding: 55px 0 60px;
+  }
+
+  .journal-inner {
+    width: calc(100% - 38px);
+  }
+
+  .journal-heading {
+    margin-bottom: 28px;
+  }
+
+  #blog .blog-card,
+  #blog .blog-card:only-child {
+    flex-basis: 100%;
+    max-width: 540px;
+  }
+
+  #blog .blog-title {
+    font-size: 27px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="wrap">
 
 <header>
@@ -257,15 +397,30 @@
 <a href="#contact">Check Availability ↗</a>
 </section>
 
-<section id="blog" style="display:block; width:100%; text-align:center;">
-<div class="section-head" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; width:100%; margin-left:auto; margin-right:auto;">
-<h2 style="display:block; width:100%; text-align:center; margin-left:auto; margin-right:auto;">Stories & Journal</h2>
-<p style="display:block; width:100%; text-align:center; margin-left:auto; margin-right:auto;">Notes from the journey</p>
+</main>
 </div>
+
+<!-- Full-width Stories & Journal -->
+
+<section id="blog">
+
+<div class="journal-inner">
+
+<div class="journal-heading">
+<h2>Stories & Journal</h2>
+<p>Notes from the journey</p>
+</div>
+
 <div class="blog-grid" id="blog-posts">
 <p>Loading stories...</p>
 </div>
+
+</div>
+
 </section>
+
+<div class="wrap">
+<div class="wrap">
 
 <section class="statement">
 <p>“Every photograph holds a moment. Every moment carries a <em>story.</em>”</p>
@@ -280,7 +435,7 @@
 </div>
 </section>
 
-</main>
+</div>
 
 <footer id="contact">
 <div class="wrap">
@@ -304,6 +459,8 @@ Phone · <a href="tel:+9779818303940">+977 9818303940</a>
 </div>
 </div>
 </footer>
+
+</div>
 
 <script>
 function escapeHTML(value){
@@ -347,6 +504,5 @@ container.innerHTML='<p>Stories are temporarily unavailable. Please visit again 
 loadBlog();
 </script>
 
-</div>
 </body>
 </html>
