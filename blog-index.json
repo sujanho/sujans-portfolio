@@ -1,5 +1,13 @@
 [
   {
+    "title": "Test Journal Post",
+    "date": "2026-12-11",
+    "category": "Travel",
+    "cover": "",
+    "excerpt": "A temporary post to test automatic blog publishing.",
+    "body": "This is a temporary test article to verify automatic blog publishing on the live portfolio website."
+  },
+  {
     "title": "A Small Act of Kindness at 4,800 mtr",
     "date": "2026-12-10",
     "category": "Travel",
