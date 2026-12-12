@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,6 +8,7 @@
 <link rel="stylesheet" href="styles.css">
 
 <style>
+
 .travel-gallery {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -40,13 +40,20 @@
   transform: scale(1.035);
 }
 
+/* Updated caption typography */
+
 .travel-caption {
   padding-top: 11px;
-  font: italic 14px/1.5 Georgia, serif;
+  font-family: "Avenir Next", Avenir, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
   color: #626057;
 }
 
 @media(max-width: 760px) {
+
   .travel-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px 12px;
@@ -146,6 +153,7 @@
 }
 
 @media(max-width:760px) {
+
   .lightbox-image {
     max-width: 94vw;
     max-height: 76vh;
@@ -183,17 +191,30 @@
     animation: none;
   }
 }
+
 </style>
 </head>
 
 <body>
 <div class="wrap">
 
+<!-- Updated profile header -->
+
 <header>
+
   <a class="brand" href="index.html">
-    <span class="avatar">S</span>
-    <span>Sujan's Portfolio<small>PHOTOGRAPHY · VISUAL STORIES</small></span>
+
+    <span class="avatar">
+      <img src="images/profile-sujan.png" alt="Portrait of Sujan">
+    </span>
+
+    <span>
+      Sujan's Portfolio
+      <small>PHOTOGRAPHY · VISUAL STORIES</small>
+    </span>
+
   </a>
+
   <nav>
     <a href="index.html">Home</a>
     <a href="wedding.html">Wedding</a>
@@ -201,15 +222,22 @@
     <a href="index.html#blog">Stories</a>
     <a href="index.html#about">About</a>
   </nav>
+
 </header>
 
 <main class="wrap">
 
 <section class="page-intro">
+
   <p class="eyebrow">Travel photography · Nepal</p>
+
   <h1>Beyond the<br><em>familiar.</em></h1>
+
   <p>Landscapes, quiet encounters, and the small details that make every journey worth remembering.</p>
+
 </section>
+
+<!-- Original travel gallery -->
 
 <div class="travel-gallery">
 
@@ -284,34 +312,58 @@
   </article>
 
 </div>
+
 </main>
 
+<!-- Original footer -->
+
 <footer id="contact">
+
   <div class="wrap">
+
     <div class="contact">
+
       <div>
+
         <p class="eyebrow">Have a story to tell?</p>
+
         <h2>Let's create<br>something<br>meaningful.</h2>
+
         <a class="text-link" href="https://www.instagram.com/sujann_t/" target="_blank" rel="noopener">Get in touch ↗</a>
+
       </div>
+
       <div class="details">
+
         Based in Nepal<br>
+
         Available for travel & wedding projects<br><br>
+
         Instagram · <a href="https://www.instagram.com/sujann_t/" target="_blank" rel="noopener">@sujann_t ↗</a><br>
+
         Phone · <a href="tel:+9779818303940">+977 9818303940</a>
+
       </div>
+
     </div>
+
     <div class="bottom">
+
       <span>© 2026 SUJAN'S PORTFOLIO</span>
+
       <span>Travel · Wedding · Stories</span>
+
       <span>Made with intention</span>
+
     </div>
+
   </div>
+
 </footer>
 
 </div>
 
-<!-- Travel photo lightbox -->
+<!-- Original travel photo lightbox -->
 
 <div class="lightbox" id="lightbox"
      role="dialog"
@@ -361,6 +413,7 @@ let touchStartX = 0;
 let touchStartY = 0;
 
 function showPhoto(index) {
+
   currentPhoto = (index + photos.length) % photos.length;
 
   lightboxImage.src = photos[currentPhoto].currentSrc ||
@@ -373,6 +426,7 @@ function showPhoto(index) {
 }
 
 function openLightbox(index) {
+
   previousFocus = document.activeElement;
   previousOverflow = document.body.style.overflow;
 
@@ -386,6 +440,7 @@ function openLightbox(index) {
 }
 
 function closeLightbox() {
+
   lightbox.classList.remove('active');
   lightbox.setAttribute('aria-hidden', 'true');
 
@@ -397,8 +452,10 @@ function closeLightbox() {
 }
 
 photos.forEach((photo, index) => {
+
   photo.setAttribute('tabindex', '0');
   photo.setAttribute('role', 'button');
+
   photo.setAttribute(
     'aria-label',
     'View photo: ' + photo.alt
@@ -409,11 +466,14 @@ photos.forEach((photo, index) => {
   });
 
   photo.addEventListener('keydown', (event) => {
+
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       openLightbox(index);
     }
+
   });
+
 });
 
 closeButton.addEventListener('click', closeLightbox);
@@ -427,12 +487,15 @@ nextButton.addEventListener('click', () => {
 });
 
 lightbox.addEventListener('click', (event) => {
+
   if (event.target === lightbox) {
     closeLightbox();
   }
+
 });
 
 document.addEventListener('keydown', (event) => {
+
   if (!lightbox.classList.contains('active')) return;
 
   if (event.key === 'Escape') {
@@ -450,28 +513,37 @@ document.addEventListener('keydown', (event) => {
   }
 
   if (event.key === 'Tab') {
+
     const controls = [closeButton, prevButton, nextButton];
     const first = controls[0];
     const last = controls[controls.length - 1];
 
     if (event.shiftKey && document.activeElement === first) {
+
       event.preventDefault();
       last.focus();
+
     } else if (!event.shiftKey && document.activeElement === last) {
+
       event.preventDefault();
       first.focus();
+
     }
   }
+
 });
 
 /* Mobile swipe navigation */
 
 lightboxImage.addEventListener('touchstart', (event) => {
+
   touchStartX = event.changedTouches[0].screenX;
   touchStartY = event.changedTouches[0].screenY;
+
 }, { passive: true });
 
 lightboxImage.addEventListener('touchend', (event) => {
+
   const touchEndX = event.changedTouches[0].screenX;
   const touchEndY = event.changedTouches[0].screenY;
 
@@ -486,7 +558,9 @@ lightboxImage.addEventListener('touchend', (event) => {
     } else {
       showPhoto(currentPhoto - 1);
     }
+
   }
+
 }, { passive: true });
 
 </script>
